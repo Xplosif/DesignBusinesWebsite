@@ -61,7 +61,7 @@ const AdminLayout = ({ children }) => {
             <div className="flex items-center space-x-3 min-w-0">
               <button
                 onClick={() => setIsSidebarOpen(true)}
-                className="md:hidden p-2 -ml-2 text-gray-700 hover:text-[#8B4513] transition-colors"
+                className="md:hidden p-2 -ml-2 text-gray-700 hover:text-[#8B4513] transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
                 aria-label="Ouvrir le menu"
               >
                 <Menu size={24} />
@@ -75,7 +75,8 @@ const AdminLayout = ({ children }) => {
             </div>
             <button
               onClick={handleLogout}
-              className="flex items-center space-x-2 px-3 md:px-4 py-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors flex-shrink-0"
+              className="flex items-center justify-center space-x-2 px-3 md:px-4 py-2.5 min-h-[44px] text-red-600 hover:bg-red-50 rounded-lg transition-colors flex-shrink-0"
+              aria-label="Déconnexion"
             >
               <LogOut size={20} />
               <span className="hidden sm:inline">Déconnexion</span>
@@ -97,12 +98,12 @@ const AdminLayout = ({ children }) => {
               className="absolute inset-0 bg-black/50"
               onClick={() => setIsSidebarOpen(false)}
             />
-            <aside className="absolute inset-y-0 left-0 w-64 bg-white shadow-xl overflow-y-auto">
+            <aside className="absolute inset-y-0 left-0 w-64 max-w-[85vw] bg-white shadow-xl overflow-y-auto">
               <div className="flex items-center justify-between p-4 border-b border-gray-200">
                 <span className="font-bold text-[#8B4513]">Menu</span>
                 <button
                   onClick={() => setIsSidebarOpen(false)}
-                  className="p-2 text-gray-500 hover:text-gray-800"
+                  className="p-2 -mr-2 min-w-[44px] min-h-[44px] flex items-center justify-center text-gray-500 hover:text-gray-800"
                   aria-label="Fermer le menu"
                 >
                   <X size={20} />

@@ -144,15 +144,17 @@ const AdminCategories = () => {
                 <Button
                   variant="outline"
                   onClick={() => handleOpenDialog(category)}
-                  className="flex-1"
+                  className="flex-1 h-10"
                 >
                   <Edit size={16} className="mr-2" />
                   Modifier
                 </Button>
                 <Button
                   variant="outline"
-                  className="text-red-600 hover:bg-red-50"
+                  size="icon"
+                  className="h-10 w-10 text-red-600 hover:bg-red-50 flex-shrink-0"
                   onClick={() => handleDelete(category.id)}
+                  aria-label={`Supprimer ${category.name}`}
                 >
                   <Trash2 size={16} />
                 </Button>
@@ -164,9 +166,9 @@ const AdminCategories = () => {
 
       {/* Add/Edit Dialog */}
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-        <DialogContent className="max-w-lg">
+        <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle>
+            <DialogTitle className="pr-8">
               {editingCategory ? 'Modifier la Catégorie' : 'Ajouter une Nouvelle Catégorie'}
             </DialogTitle>
           </DialogHeader>
@@ -223,14 +225,14 @@ const AdminCategories = () => {
                 </div>
               )}
             </div>
-            <DialogFooter>
-              <Button type="button" variant="outline" onClick={handleCloseDialog}>
+            <DialogFooter className="gap-2">
+              <Button type="button" variant="outline" onClick={handleCloseDialog} className="w-full sm:w-auto">
                 Annuler
               </Button>
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="bg-gradient-to-r from-[#8B4513] to-[#A0522D] hover:from-[#A0522D] hover:to-[#8B4513] text-white"
+                className="bg-gradient-to-r from-[#8B4513] to-[#A0522D] hover:from-[#A0522D] hover:to-[#8B4513] text-white w-full sm:w-auto"
               >
                 {isSubmitting ? 'Enregistrement...' : (editingCategory ? 'Modifier' : 'Ajouter')}
               </Button>

@@ -204,8 +204,59 @@ const AdminProducts = () => {
         </div>
       </div>
 
-      {/* Products Table */}
-      <Card className="overflow-hidden">
+      {/* Products - Cards (mobile) */}
+      <div className="md:hidden space-y-3">
+        {filteredProducts.length === 0 && (
+          <Card className="p-8 text-center text-gray-500">Aucun produit trouvé</Card>
+        )}
+        {filteredProducts.map((product) => (
+          <Card key={product.id} className="p-4">
+            <div className="flex gap-3">
+              <img
+                src={product.images[0]}
+                alt={product.name}
+                className="w-16 h-16 rounded-lg object-cover flex-shrink-0"
+              />
+              <div className="flex-1 min-w-0">
+                <p className="font-medium text-gray-900 truncate">{product.name}</p>
+                <p className="text-xs text-gray-500">{product.category}</p>
+                <div className="flex items-center justify-between mt-1 gap-2">
+                  <span className="font-bold text-[#8B4513]">${product.price}</span>
+                  <span className="text-xs text-gray-500">Stock: {product.stockQuantity}</span>
+                </div>
+              </div>
+            </div>
+            <div className="flex items-center justify-between mt-3 pt-3 border-t border-gray-100 gap-2">
+              <Badge className={product.inStock ? 'bg-green-500' : 'bg-red-500'}>
+                {product.inStock ? 'En Stock' : 'Épuisé'}
+              </Badge>
+              <div className="flex gap-2">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="h-10 px-3"
+                  onClick={() => handleOpenDialog(product)}
+                >
+                  <Edit size={16} className="mr-1" />
+                  Modifier
+                </Button>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="h-10 w-10 p-0 text-red-600 hover:bg-red-50"
+                  onClick={() => handleDelete(product.id)}
+                  aria-label="Supprimer"
+                >
+                  <Trash2 size={16} />
+                </Button>
+              </div>
+            </div>
+          </Card>
+        ))}
+      </div>
+
+      {/* Products Table (desktop) */}
+      <Card className="overflow-hidden hidden md:block">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[720px]">
             <thead className="bg-gray-50">
@@ -249,17 +300,20 @@ const AdminProducts = () => {
                   <td className="px-3 md:px-6 py-3 md:py-4 whitespace-nowrap">
                     <div className="flex space-x-2">
                       <Button
-                        size="sm"
+                        size="icon"
                         variant="outline"
+                        className="h-10 w-10"
                         onClick={() => handleOpenDialog(product)}
+                        aria-label="Modifier"
                       >
                         <Edit size={16} />
                       </Button>
                       <Button
-                        size="sm"
+                        size="icon"
                         variant="outline"
-                        className="text-red-600 hover:bg-red-50"
+                        className="h-10 w-10 text-red-600 hover:bg-red-50"
                         onClick={() => handleDelete(product.id)}
+                        aria-label="Supprimer"
                       >
                         <Trash2 size={16} />
                       </Button>
@@ -276,11 +330,11 @@ const AdminProducts = () => {
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
         <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle>
+            <DialogTitle className="pr-8">
               {editingProduct ? 'Modifier le Produit' : 'Ajouter un Nouveau Produit'}
             </DialogTitle>
           </DialogHeader>
-          <form onSubmit={handleSubmit}>
+          <form onSubmit={handleSubmit} className="min-w-0">
             <div className="space-y-4 py-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -391,7 +445,8 @@ const AdminProducts = () => {
                         <button
                           type="button"
                           onClick={() => removeImage(index)}
-                          className="absolute top-1 right-1 bg-red-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity"
+                          className="absolute top-1 right-1 bg-red-500 text-white rounded-full p-1.5 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity"
+                          aria-label={`Supprimer l'image ${index + 1}`}
                         >
                           <X size={14} />
                         </button>
@@ -414,14 +469,14 @@ const AdminProducts = () => {
                 </label>
               </div>
             </div>
-            <DialogFooter>
-              <Button type="button" variant="outline" onClick={handleCloseDialog}>
+            <DialogFooter className="gap-2">
+              <Button type="button" variant="outline" onClick={handleCloseDialog} className="w-full sm:w-auto">
                 Annuler
               </Button>
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="bg-gradient-to-r from-[#8B4513] to-[#A0522D] hover:from-[#A0522D] hover:to-[#8B4513] text-white"
+                className="bg-gradient-to-r from-[#8B4513] to-[#A0522D] hover:from-[#A0522D] hover:to-[#8B4513] text-white w-full sm:w-auto"
               >
                 {isSubmitting ? 'Enregistrement...' : (editingProduct ? 'Modifier' : 'Ajouter')}
               </Button>
